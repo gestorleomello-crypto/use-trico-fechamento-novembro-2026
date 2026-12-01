@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechamento Novembro Use Tricô</title>
+<meta name="description" content="Relatório de performance CLK — fechamento Use Tricô, novembro/2026, com diagnóstico causal e plano de dezembro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+ --pine:#1f5b3c; --pine-2:#2f7a52; --pine-soft:#e7efe9; --pine-line:#cfe0d5;
+ --ink:#17251e; --muted:#5c6b63; --faint:#8a988f;
+ --paper:#f6f8f6; --card:#ffffff; --line:#e2e8e3; --line-2:#eef2ef;
+ --gold:#9a7636; --gold-soft:#f3ecdd;
+ --good:#1f7a4d; --warn:#b5781a; --bad:#b23b2b; --warn-soft:#f6ecd8; --bad-soft:#f7e6e1; --good-soft:#e3f0e7;
+ --shadow:0 1px 2px rgba(23,37,30,.05),0 6px 20px rgba(23,37,30,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --pine:#6fc295; --pine-2:#8fd3ad; --pine-soft:#15241c; --pine-line:#294636;
+ --ink:#e7efe8; --muted:#a6b4ab; --faint:#7d8c83;
+ --paper:#0e1611; --card:#141f18; --line:#243227; --line-2:#1b2720;
+ --gold:#d8b26e; --gold-soft:#241e12;
+ --good:#6fc295; --warn:#e0b461; --bad:#e78c76; --warn-soft:#241e12; --bad-soft:#2a1b16; --good-soft:#15241c;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+ --pine:#6fc295; --pine-2:#8fd3ad; --pine-soft:#15241c; --pine-line:#294636;
+ --ink:#e7efe8; --muted:#a6b4ab; --faint:#7d8c83;
+ --paper:#0e1611; --card:#141f18; --line:#243227; --line-2:#1b2720;
+ --gold:#d8b26e; --gold-soft:#241e12;
+ --good:#6fc295; --warn:#e0b461; --bad:#e78c76; --warn-soft:#241e12; --bad-soft:#2a1b16; --good-soft:#15241c;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;text-wrap:balance;letter-spacing:-.01em;margin:0}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--pine);text-decoration:none}
+/* header */
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--pine-soft),var(--card));}
+.top .wrap{padding-top:34px;padding-bottom:30px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);font-weight:700}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.04;margin:10px 0 6px}
+.sub{color:var(--muted);font-size:15.5px;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.tag.int{border-color:var(--pine-line);color:var(--pine);background:var(--pine-soft)}
+.tag.gap{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--muted);padding:5px 10px;border-radius:7px}
+nav.toc a:hover{background:var(--pine-soft);color:var(--pine)}
+/* layout */
+main .wrap{padding-top:10px;padding-bottom:64px}
+section{padding:30px 0;border-bottom:1px solid var(--line-2)}
+.sechead{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sechead .n{font-family:Fraunces;font-size:14px;color:var(--pine);font-weight:700;border:1px solid var(--pine-line);border-radius:7px;padding:2px 8px;background:var(--pine-soft)}
+h2{font-size:clamp(20px,2.6vw,26px)}
+.lead{color:var(--muted);max-width:74ch;margin:2px 0 0}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.kpi .k{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.kpi .v{font-family:Fraunces;font-size:27px;font-weight:600;margin-top:4px;line-height:1.05}
+.kpi .d{font-size:12.5px;margin-top:3px;color:var(--muted)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+.kpi.accent{background:var(--pine);border-color:var(--pine)}
+.kpi.accent .k{color:#cfe8da}.kpi.accent .v{color:#fff}.kpi.accent .d{color:#d7ece0}
+/* cards / grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .cap{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+/* table */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--faint);font-weight:600;border-bottom:1px solid var(--line)}
+tbody tr:hover{background:var(--pine-soft)}
+td.num,th.num{font-variant-numeric:tabular-nums}
+.bar-td{position:relative}
+.mini{height:6px;border-radius:3px;background:var(--pine);opacity:.85;display:inline-block;vertical-align:middle}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.b{background:var(--bad-soft);color:var(--bad)}
+.pill.n{background:var(--line-2);color:var(--muted)}
+/* callouts */
+.note{border-left:3px solid var(--pine);background:var(--pine-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--ink);margin-top:12px}
+.note.gap{border-color:var(--warn);background:var(--warn-soft)}
+.note.hyp{border-color:var(--gold);background:var(--gold-soft)}
+.note b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+ul.clean{margin:8px 0 0;padding-left:18px}ul.clean li{margin:5px 0}
+/* plan */
+.plan{display:flex;flex-direction:column;gap:12px}
+.pri{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow)}
+.pri .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pri .rk{font-family:Fraunces;font-weight:700;color:var(--pine);font-size:18px}
+.pri .ti{font-weight:700;font-size:15px}
+.pri .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 20px;margin-top:9px;font-size:13px}
+.pri .meta div{color:var(--muted)}.pri .meta b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.chip{font-size:12px;font-weight:600;border-radius:8px;padding:6px 11px;border:1px solid var(--line)}
+.chip.keep{background:var(--good-soft);color:var(--good);border-color:transparent}
+.chip.fix{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.chip.test{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+.chip.mon{background:var(--pine-soft);color:var(--pine);border-color:transparent}
+footer{color:var(--faint);font-size:12px;padding:26px 0 50px;text-align:center}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axl{font-size:9.5px;fill:var(--faint);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.pri .meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="eyebrow">CLK · Relatório de performance · revisão estratégica</div>
+ <h1>Fechamento de novembro — Use Tricô</h1>
+ <p class="sub">Período <b>01–30/11/2026</b> (mês fechado), comparado com outubro/2026 e com as metas e drivers originais de novembro. Diagnóstico causal + plano de dezembro.</p>
+ <div class="tags">
+  <span class="tag int">Tray = caixa · GA4 = comportamento · Meta/Google = investimento</span>
+  <span class="tag">Fonte: Google Analytics 4</span>
+  <span class="tag gap">Fechamento comercial Tray do mês = lacuna</span>
+  <span class="tag">Gerado 01/12/2026</span>
+ </div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+ <a href="#s1">1 · Resumo</a><a href="#s2">2 · Drivers</a><a href="#s3">3 · Receita</a><a href="#s4">4 · Curva</a>
+ <a href="#s5">5 · Canal</a><a href="#s6">6 · UF</a><a href="#s7">7 · Dispositivo</a><a href="#s8">8 · Funil</a>
+ <a href="#s9">9 · Produtos</a><a href="#s10">10 · Mídia</a><a href="#s11">11 · Novos/recorr.</a><a href="#s12">12 · Calendário</a>
+ <a href="#s13">13 · Diagnóstico</a><a href="#s14">14 · Dezembro</a><a href="#s15">15 · Fontes</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- 1 RESUMO -->
+<section id="s1">
+ <div class="sechead"><span class="n">1</span><h2>Resumo executivo</h2></div>
+ <div class="kpis">
+  <div class="kpi accent"><div class="k">Receita GA4 (comportamental)</div><div class="v num">R$ 890.269</div><div class="d"><span class="up">+45,8%</span> vs outubro (R$ 610.761)</div></div>
+  <div class="kpi"><div class="k">Compras GA4</div><div class="v num">1.102</div><div class="d"><span class="up">+33,9%</span> vs out · ticket R$ 807,87</div></div>
+  <div class="kpi"><div class="k">Sessões</div><div class="v num">111.470</div><div class="d"><span class="up">+4,8%</span> vs out · conv 0,99%</div></div>
+  <div class="kpi"><div class="k">vs meta aprovada R$ 950k</div><div class="v num">≈ 94%</div><div class="d">proxy GA4 · Tray real = lacuna</div></div>
+ </div>
+ <div class="note"><b>Leitura central.</b> Novembro foi o maior mês do período recente: a receita comportamental (GA4) cresceu <b>+45,8%</b> sobre outubro, mas o crescimento veio de <b>conversão (+28%) e ticket (+9%)</b>, não de tráfego — as sessões subiram só <b>+4,8%</b>. O tráfego ficou em <b>63% da meta do mês</b> e é o limitador estrutural. Conversão e ticket entregaram <b>acima</b> do plano.</div>
+ <div class="note gap"><b>Fronteira de dados.</b> Os valores de Tray (captado/aprovado/pedidos) de <b>01–24/11</b> são um checkpoint informado, <b>não o fechamento do mês</b>. O fechamento comercial Tray de 01–30/11 (caixa e aprovação) <b>não foi acessível</b> nesta sessão → declarado como lacuna. A receita de fechamento aqui usa o <b>GA4 purchase_revenue como proxy analítico rotulado</b> (em outubro a razão GA4≈Tray aprovado ficou ≈1,0). Nenhuma receita de fontes diferentes foi somada.</div>
+ <ul class="clean">
+  <li><b>5 descobertas:</b> (1) tráfego é o teto — 63% da meta; (2) conversão 0,99% e ticket R$ 808 superaram o plano; (3) a semana forte foi a <b>S3 (10–16)</b>, 170% da curva, puxada pelas lives de segunda e pelos picos de meio de semana; (4) <b>Black Friday (27/11) ficou abaixo dos picos de meio de mês e da própria curva</b> (R$ 28,8 mil); (5) a base recorrente sustenta ~88% da receita GA4 e converte 2,16% vs 0,25% dos novos.</li>
+ </ul>
+</section>
+
+<!-- 2 DRIVERS -->
+<section id="s2">
+ <div class="sechead"><span class="n">2</span><h2>Scorecard de drivers — realizado vs meta do mês</h2></div>
+ <p class="lead">Meta do mês <b>imutável</b> (não recalibrada). Realizado = GA4 do mês cheio. Receita = proxy GA4; o aprovado Tray do mês é lacuna.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card"><h3>Atingimento por etapa</h3><div class="cap">Barra = % da meta atingido no mês</div><div id="chartDrivers"></div></div>
+  <div class="card"><h3>Eficiência vs plano</h3><div class="cap">Onde o mês superou e onde ficou atrás</div>
+   <div class="tablewrap"><table><thead><tr><th>Driver</th><th class="num">Meta mês</th><th class="num">Realizado</th><th class="num">Índice</th></tr></thead><tbody id="tbDrivers"></tbody></table></div>
+   <div class="note">Tráfego (sessões 63%, views 92%) segura o topo do funil; <b>conversão (110% do plano) e ticket (109%)</b> estão acima. O gargalo é <b>trazer gente qualificada</b>, não converter quem chega.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 RECEITA -->
+<section id="s3">
+ <div class="sechead"><span class="n">3</span><h2>Receita e aprovação — o que é caixa, o que é comportamento</h2></div>
+ <div class="grid3">
+  <div class="card"><h3>GA4 — comportamental</h3><div class="cap">purchase_revenue, escopo de evento</div>
+   <table><tbody>
+    <tr><td>Receita nov</td><td class="num"><b>R$ 890.269</b></td></tr>
+    <tr><td>Receita out</td><td class="num">R$ 610.761</td></tr>
+    <tr><td>Variação</td><td class="num"><span class="up">+45,8%</span></td></tr>
+    <tr><td>Compras nov</td><td class="num">1.102</td></tr>
+    <tr><td>Ticket GA4</td><td class="num">R$ 807,87</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card"><h3>Tray — caixa (checkpoint 01–24)</h3><div class="cap">informado; <b>não é</b> fechamento do mês</div>
+   <table><tbody>
+    <tr><td>Captado 01–24</td><td class="num">R$ 817.695</td></tr>
+    <tr><td>Aprovado 01–24</td><td class="num">R$ 667.245</td></tr>
+    <tr><td>Pedidos captados</td><td class="num">1.011</td></tr>
+    <tr><td>Pedidos aprovados</td><td class="num">826</td></tr>
+    <tr><td>Aprovação</td><td class="num">81,6%</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card"><h3>Meta do mês</h3><div class="cap">imutável — não recalibrar</div>
+   <table><tbody>
+    <tr><td>Operacional aprovado</td><td class="num"><b>R$ 950.000</b></td></tr>
+    <tr><td>ROAS operacional</td><td class="num">≥ 6</td></tr>
+    <tr><td>Teto de mídia</td><td class="num">R$ 158.333</td></tr>
+    <tr><td>Desafio (receita)</td><td class="num">R$ 1.100.000</td></tr>
+    <tr><td>Desafio (ROAS)</td><td class="num">≥ 8</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+ <div class="note gap"><b>Lacuna declarada.</b> Sem o fechamento Tray de 01–30/11 não é possível cravar o aprovado do mês nem o % final da meta de R$ 950 mil. O proxy GA4 (R$ 890 mil ≈ 94% da meta) é <b>indicativo</b>, não o número de caixa. Assim que a planilha/fonte Tray do mês estiver acessível, este bloco é fechado com o valor real.</div>
+</section>
+
+<!-- 4 CURVA -->
+<section id="s4">
+ <div class="sechead"><span class="n">4</span><h2>Curva do mês — receita e mídia dia a dia</h2></div>
+ <p class="lead">Barras = receita GA4/dia; linha = gasto Meta/dia. A curva-meta semanal (SHADOW, não homologada) serve só como referência de ritmo.</p>
+ <div class="card" style="margin-top:14px"><h3>Receita diária GA4 × gasto Meta</h3><div class="cap">R$ por dia · 01–30/11</div><div id="chartDaily"></div>
+  <div class="legend"><span><i class="sw" style="background:var(--pine)"></i>Receita GA4</span><span><i class="sw" style="background:var(--gold)"></i>Gasto Meta</span><span><i class="sw" style="background:var(--bad)"></i>Black Friday / Cyber</span></div>
+ </div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card"><h3>Semana vs curva (referência)</h3><div class="cap">receita GA4 ÷ peso esperado da curva shadow</div>
+   <div class="tablewrap"><table><thead><tr><th>Semana</th><th class="num">Receita GA4</th><th class="num">Peso curva</th><th class="num">GA4/curva</th></tr></thead><tbody>
+    <tr><td>S1 · 01–02</td><td class="num">R$ 12.227</td><td class="num">4%</td><td class="num"><span class="pill b">32%</span></td></tr>
+    <tr><td>S2 · 03–09</td><td class="num">R$ 157.592</td><td class="num">18%</td><td class="num"><span class="pill w">92%</span></td></tr>
+    <tr><td>S3 · 10–16</td><td class="num">R$ 306.692</td><td class="num">19%</td><td class="num"><span class="pill g">170%</span></td></tr>
+    <tr><td>S4 · 17–23</td><td class="num">R$ 160.754</td><td class="num">22%</td><td class="num"><span class="pill b">77%</span></td></tr>
+    <tr><td>S5 · 24–30</td><td class="num">R$ 253.004</td><td class="num">37%</td><td class="num"><span class="pill b">72%</span></td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="card"><h3>Dias-pico reais</h3><div class="cap">top receita GA4 do mês</div>
+   <div class="tablewrap"><table><thead><tr><th>Dia</th><th class="num">Receita</th><th class="num">Compras</th><th>Evento</th></tr></thead><tbody>
+    <tr><td>11/11 qua</td><td class="num">R$ 84.928</td><td class="num">87</td><td><span class="pill g">pico do mês</span></td></tr>
+    <tr><td>12/11 qui</td><td class="num">R$ 77.239</td><td class="num">91</td><td><span class="pill g">pós-live</span></td></tr>
+    <tr><td>26/11 qui</td><td class="num">R$ 73.174</td><td class="num">78</td><td><span class="pill w">véspera BF</span></td></tr>
+    <tr><td>10/11 ter</td><td class="num">R$ 56.706</td><td class="num">71</td><td><span class="pill n">—</span></td></tr>
+    <tr><td>30/11 seg</td><td class="num">R$ 53.281</td><td class="num">47</td><td><span class="pill w">Cyber + Live</span></td></tr>
+    <tr><td>27/11 sex</td><td class="num">R$ 28.806</td><td class="num">48</td><td><span class="pill b">Black Friday</span></td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+ <div class="note"><b>O pico do mês foi no meio (S3), não na Black Friday.</b> A semana 10–16 fez 170% do peso esperado, com picos de meio de semana (10 ter, 11 qua, 12 qui) após a live de segunda — o aniversário da marca (18/11) cai na S4, não na S3. A <b>S5 (24–30), que concentra BF/Cyber, entregou só 72% do peso da curva</b>, e a própria sexta de Black Friday (27/11) ficou abaixo dos picos de meio de mês. A recuperação veio na segunda 30/11 (Cyber + live).</div>
+</section>
+
+<!-- 5 CANAL -->
+<section id="s5">
+ <div class="sechead"><span class="n">5</span><h2>Canal — de onde veio a receita (GA4 last-click)</h2></div>
+ <p class="lead">Agrupamento comercial do <code>session_source_medium</code>. GA4 é last-click: credita menos a mídia paga do que o modelo da própria plataforma. A soma reconcilia com a receita GA4 do mês.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card"><h3>Novembro · participação na receita</h3><div class="cap">% da receita GA4 por grupo</div><div id="chartCanal"></div></div>
+  <div class="card"><h3>Novembro vs outubro</h3><div class="cap">% da receita GA4 do respectivo mês</div>
+   <div class="tablewrap"><table><thead><tr><th>Grupo</th><th class="num">Nov R$</th><th class="num">Nov %</th><th class="num">Out %</th></tr></thead><tbody id="tbCanal"></tbody></table></div>
+  </div>
+ </div>
+ <div class="note hyp"><b>Hipótese (não comprovada).</b> Direto + não-identificado = <b>R$ 199.595 (22%)</b> é compatível com a venda assistida da Use Tricô (live → televendas → link/pagamento), que tende a aparecer sem origem rastreável (CONTEXTO §10). É <b>indício</b>, não atribuição.</div>
+ <div class="note gap"><b>Cuidado no comparativo.</b> O salto de "Meta pago inequívoco" de ~9% (out) para 32% (nov) é <b>em parte mudança de tagueamento</b>: em outubro muito volume caiu no bucket ambíguo "Meta social/placement" (23%); em novembro passou a chegar rotulado como <code>metaads/paid_social</code>. Não ler como crescimento 100% real de canal. O bucket ambíguo mistura pago mal-marcado e orgânico. <b>Nota de cobertura:</b> os grupos de novembro reconciliam 100% com a receita GA4; os de outubro cobrem 99,9% (resíduo de R$ 513 em origens de baixo valor).</div>
+</section>
+
+<!-- 6 UF -->
+<section id="s6">
+ <div class="sechead"><span class="n">6</span><h2>Praça — concentração geográfica</h2></div>
+ <div class="grid2" style="margin-top:4px">
+  <div class="card"><h3>Receita por UF (nov)</h3><div class="cap">participação na receita GA4</div><div id="chartUF"></div></div>
+  <div class="card"><h3>Detalhe nov vs out</h3><div class="cap">conversão = compras ÷ sessões (GA4)</div>
+   <div class="tablewrap"><table><thead><tr><th>UF</th><th class="num">Sess.</th><th class="num">Rec. nov</th><th class="num">% nov</th><th class="num">Conv</th><th class="num">% out</th></tr></thead><tbody id="tbUF"></tbody></table></div>
+  </div>
+ </div>
+ <div class="note"><b>Sul = 71% da receita</b> (RS 45% sozinho), ante <b>79% em outubro</b> — leve diversificação para SP/MG/RJ. Entre as 6 maiores UFs por receita, o RJ tem a maior conversão (1,28%); há UFs pequenas com taxa maior, mas volume marginal. A dependência do RS segue alta e é um risco de concentração. A linha "Demais UF + exterior" inclui R$ 1.298 de fora do Brasil (Flórida), por isso soma a 100% da receita GA4.</div>
+</section>
+
+<!-- 7 DISPOSITIVO -->
+<section id="s7">
+ <div class="sechead"><span class="n">7</span><h2>Dispositivo — onde se navega e onde se decide</h2></div>
+ <div class="tablewrap card"><table><thead><tr><th>Dispositivo</th><th class="num">Sess. nov</th><th class="num">Compras</th><th class="num">Receita nov</th><th class="num">% rec</th><th class="num">Conv nov</th><th class="num">Conv out</th></tr></thead><tbody id="tbDev"></tbody></table></div>
+ <div class="note"><b>Mobile é ~90% da receita</b>, mas o <b>desktop converte 2,43%</b> — quase 3× o mobile (0,89%) — e melhorou vs outubro (1,37%). Leitura: decisão de compra de ticket maior tende a migrar para desktop; a experiência mobile de descoberta → fechamento é onde está o maior volume a destravar.</div>
+</section>
+
+<!-- 8 FUNIL -->
+<section id="s8">
+ <div class="sechead"><span class="n">8</span><h2>Funil — como a conversão evoluiu</h2></div>
+ <p class="lead">Razões entre <b>eventos</b> GA4 (não é conversão sequencial de usuário). Conversão do site = compras ÷ sessões.</p>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card"><h3>Etapas do funil (nov vs out)</h3><div class="cap">razões de evento, em %</div><div id="chartFunil"></div></div>
+  <div class="card"><h3>Números do funil</h3>
+   <div class="tablewrap"><table><thead><tr><th>Métrica</th><th class="num">Nov</th><th class="num">Out</th></tr></thead><tbody>
+    <tr><td>Conversão do site</td><td class="num"><b>0,99%</b></td><td class="num">0,77%</td></tr>
+    <tr><td>Views / sessão</td><td class="num">2,94</td><td class="num">2,04</td></tr>
+    <tr><td>ATC / sessão</td><td class="num">7,56%</td><td class="num">5,38%</td></tr>
+    <tr><td>Checkout / ATC</td><td class="num">40,6%</td><td class="num">47,7%</td></tr>
+    <tr><td>Compra / checkout</td><td class="num">32,2%</td><td class="num">30,1%</td></tr>
+   </tbody></table></div>
+   <div class="note">Mais engajamento no topo (views e ATC por sessão subiram muito). A queda em <b>checkout/ATC</b> é razão entre eventos influenciada por mix e sazonalidade de BF (mais carrinhos exploratórios), não necessariamente perda de eficiência real de fechamento — a conversão final do site <b>subiu</b> (0,77%→0,99%).</div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 PRODUTOS -->
+<section id="s9">
+ <div class="sechead"><span class="n">9</span><h2>Produtos — censo do mês (GA4 escopo de item)</h2></div>
+ <p class="lead">Base: <b>items_purchased / item_revenue</b> (escopo de item do GA4). Isso <b>não</b> é igual ao purchase_revenue de evento (R$ 890.269) e não deve ser somado a ele.</p>
+ <div class="kpis" style="margin-top:12px">
+  <div class="kpi"><div class="k">SKUs vendidos</div><div class="v num">533</div><div class="d">de 1.231 no catálogo (698 sem venda)</div></div>
+  <div class="kpi"><div class="k">Unidades (GA4)</div><div class="v num">2.545</div><div class="d">receita de item R$ 978.040</div></div>
+  <div class="kpi accent"><div class="k">BIAMAR (motor)</div><div class="v num">49,3%</div><div class="d">da receita de item · 52,5% das unidades</div></div>
+  <div class="kpi"><div class="k">Concentração ABC</div><div class="v num">194</div><div class="d">SKUs "A" = 80% da receita de item</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Top 20 por receita de item (GA4)</h3><div class="cap">un = unidades registradas no GA4 · barra = receita de item relativa</div>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th>Produto</th><th class="num">Un.</th><th class="num">Receita item</th><th class="num" style="width:120px">Relativo</th></tr></thead><tbody id="tbTop"></tbody></table></div>
+ </div>
+ <div class="note">Mix equilibrado <b>Biamar ~49% / próprias+linho ~51%</b>, exatamente no alvo da estratégia. O topo é puxado por <b>linho italiano (camisas Zelia, Antonia, Mavi, Eliane)</b> e básicos de alto giro (T-shirts e regatas Biamar). Base integral pesquisável (533 SKUs com venda + 698 sem venda) no arquivo de evidência.</div>
+ <div class="note gap"><b>Nota de medição.</b> Receita de item (R$ 978 mil) &gt; receita de evento (R$ 890 mil): diferença estrutural de escopo do GA4 (item vs pedido, descontos/frete tratados em níveis distintos). Use cada uma no seu escopo; nunca somar.</div>
+</section>
+
+<!-- 10 MIDIA -->
+<section id="s10">
+ <div class="sechead"><span class="n">10</span><h2>Mídia e ROAS operacional</h2></div>
+ <div class="kpis">
+  <div class="kpi"><div class="k">Gasto Meta (BR)</div><div class="v num">R$ 158.180</div><div class="d">≈ 100% do teto de ROAS 6</div></div>
+  <div class="kpi"><div class="k">Google (até 20/11)</div><div class="v num">R$ 5.586</div><div class="d gap">21–30/11 = lacuna (lag)</div></div>
+  <div class="kpi"><div class="k">ROAS op (proxy)</div><div class="v num">≈ 5,3</div><div class="d down">abaixo do piso 6</div></div>
+  <div class="kpi"><div class="k">Meta — valor atribuído</div><div class="v num">R$ 661.706</div><div class="d">modelo da plataforma (≠ Tray)</div></div>
+ </div>
+ <div class="note"><b>ROAS operacional = receita aprovada Tray ÷ mídia total.</b> Com o aprovado do mês em lacuna, o proxy (GA4 R$ 890 mil ÷ mídia ~R$ 167 mil) dá <b>~5,3</b>, abaixo do piso 6. A mídia Meta já consumiu <b>o teto inteiro</b> de R$ 158 mil: para bater ROAS 6 com esse investimento seria preciso ~R$ 1,0 mi aprovado. Não se atribui toda a receita Tray à mídia, nem se credita crescimento a eventos por coincidência de data.</div>
+ <div class="note gap"><b>Quebra de medição confirmada no mês:</b> 16 e 17/11 com <b>0 compra atribuída</b> na Meta (trava de conversão já registrada). Isso subdeclara a atribuição da plataforma nesses dias; não significa venda zero (o GA4 registrou receita nesses dias).</div>
+</section>
+
+<!-- 11 NOVOS/RECORRENTES -->
+<section id="s11">
+ <div class="sechead"><span class="n">11</span><h2>Novos vs recorrentes</h2></div>
+ <div class="tablewrap card"><table><thead><tr><th>Segmento (GA4)</th><th class="num">Sess. nov</th><th class="num">Compras</th><th class="num">Receita nov</th><th class="num">% rec</th><th class="num">Conv nov</th><th class="num">Conv out</th></tr></thead><tbody id="tbNR"></tbody></table></div>
+ <div class="note"><b>Recorrentes = 88% da receita GA4</b> e convertem <b>2,16%</b>, contra 0,25% dos novos. A aquisição traz volume de sessão (novos = 55% das sessões) mas pouca receita direta — o motor de caixa é a base que já conhece a marca.</div>
+ <div class="note hyp"><b>Semântica.</b> "returning/new" do GA4 é por <b>sessão</b>, não é a base de clientes CRM. A autoridade de recorrência real é a Bagy (~82% da receita, homologada). Os dois convergem na direção — a base carrega o faturamento — mas não são a mesma métrica.</div>
+</section>
+
+<!-- 12 CALENDARIO -->
+<section id="s12">
+ <div class="sechead"><span class="n">12</span><h2>Calendário comercial — o que estava planejado × o que rendeu</h2></div>
+ <div class="tablewrap card"><table><thead><tr><th>Data</th><th>Ação planejada</th><th class="num">Receita GA4</th><th>Resultado</th></tr></thead><tbody>
+  <tr><td>03 (ter) · 09 · 16 · 23 (seg)</td><td>Lives principais (30 em linha própria)</td><td class="num">forte 10–16</td><td><span class="pill g">S3 = pico</span></td></tr>
+  <tr><td>11–12 (qua/qui)</td><td>Pós-live + base</td><td class="num">R$ 162.167</td><td><span class="pill g">2 maiores dias</span></td></tr>
+  <tr><td>18 (qua)</td><td>Aniversário da marca</td><td class="num">R$ 42.658</td><td><span class="pill g">6º maior</span></td></tr>
+  <tr><td>27 (sex)</td><td>Black Friday</td><td class="num">R$ 28.806</td><td><span class="pill b">abaixo dos picos</span></td></tr>
+  <tr><td>30 (seg)</td><td>Cyber Monday + Live</td><td class="num">R$ 53.281</td><td><span class="pill w">recuperou no fim</span></td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Os maiores dias caíram no meio de semana (10–12, ter–qui), logo após a live de segunda (09)</b>, e a S3 foi sustentada pelas lives + base. O aniversário da marca (18/11) ajudou a S4. A <b>Black Friday on-site decepcionou</b> em relação ao resto do mês — a data não "carregou" o fechamento como a curva assumia; o motor real foi o meio do mês movido a live/base.</div>
+</section>
+
+<!-- 13 DIAGNOSTICO -->
+<section id="s13">
+ <div class="sechead"><span class="n">13</span><h2>Diagnóstico causal</h2></div>
+ <div class="grid2">
+  <div class="card"><h3>O que explica o mês</h3>
+   <ul class="clean">
+    <li><b>Tráfego é o limitador.</b> Sessões a 63% da meta, +4,8% vs out. Conversão (0,99%, +28%) e ticket (R$ 808, +9%) compensaram e levaram a receita a +45,8%. Faltou gente qualificada no topo, não eficiência de fechamento.</li>
+    <li><b>Motor = base + live.</b> Recorrentes = 88% da receita GA4; direto/não-identificado = 22% (venda assistida, hipótese). Os maiores dias seguem lives e a base, não a mídia fria.</li>
+    <li><b>Black Friday on-site fraca.</b> S5 fez 72% do peso da curva; 27/11 abaixo dos picos de meio de mês. A sazonalidade assumida pela curva não se materializou no site.</li>
+    <li><b>Mídia no teto, ROAS abaixo.</b> Meta consumiu ~100% do teto de R$ 158 mil; ROAS op proxy ~5,3 &lt; 6. Escala de verba sem escala proporcional de aprovado.</li>
+   </ul>
+  </div>
+  <div class="card"><h3>O que ainda não dá para afirmar</h3>
+   <ul class="clean">
+    <li><b>% final da meta</b> — depende do fechamento Tray do mês (lacuna). Proxy GA4 ≈ 94%.</li>
+    <li><b>Peso real da venda assistida</b> — direto+não-id é indício, não atribuição.</li>
+    <li><b>Salto de canal Meta</b> — contaminado por mudança de tagueamento out→nov.</li>
+    <li><b>Google de 21–30/11</b> — gasto não disponível; ROAS op é estimativa.</li>
+    <li><b>Causa do pico de conversão</b> — mix de linho premium + base + lives; não isolável com os dados atuais.</li>
+   </ul>
+   <div class="note gap" style="margin-top:12px">Fato · hipótese · lacuna mantidos separados em todo o documento.</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>3 desvios relevantes vs a árvore de drivers original</h3>
+  <div class="tablewrap"><table><thead><tr><th>Driver</th><th>Plano de novembro</th><th>Realizado</th><th>Desvio</th></tr></thead><tbody>
+   <tr><td>Sessões</td><td class="num">177.344</td><td class="num">111.470</td><td><span class="pill b">−37% (gargalo)</span></td></tr>
+   <tr><td>Conversão</td><td class="num">0,90%</td><td class="num">0,99%</td><td><span class="pill g">+10%</span></td></tr>
+   <tr><td>Ticket (captado→GA4)</td><td class="num">R$ 744</td><td class="num">R$ 808</td><td><span class="pill g">+9%</span></td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<!-- 14 DEZEMBRO -->
+<section id="s14">
+ <div class="sechead"><span class="n">14</span><h2>Plano de dezembro — prioridades</h2></div>
+ <p class="lead">Ordenadas por impacto × confiança × esforço. Formato: problema → evidência → ação → KPI → responsável sugerido → dependência. <b>Nenhuma ação externa é executada aqui</b> — são recomendações; orçamento, campanha, tag, site, CRM e comunicação são gates humanos.</p>
+ <div class="chips">
+  <span class="chip keep">MANTER: live + base + linho premium</span>
+  <span class="chip fix">CORRIGIR: tráfego qualificado · tagueamento Meta</span>
+  <span class="chip test">TESTAR: fechamento mobile · oferta de base</span>
+  <span class="chip mon">MONITORAR: ROAS op · quebra de medição · Google</span>
+ </div>
+ <div class="plan" id="planList"></div>
+</section>
+
+<!-- 15 FONTES -->
+<section id="s15">
+ <div class="sechead"><span class="n">15</span><h2>Fontes, método e lacunas</h2></div>
+ <div class="grid2">
+  <div class="card"><h3>Fontes</h3>
+   <ul class="clean">
+    <li><b>GA4</b> (via conector de dados analíticos) — sessões, funil, receita de evento, canal, UF, dispositivo, novos/recorrentes, produtos (escopo de item). Janela 01–30/11 por soma diária.</li>
+    <li><b>Meta Ads</b> (conta BR) — gasto e atribuição diária do mês.</li>
+    <li><b>Google Ads</b> — gasto até 20/11.</li>
+    <li><b>Tray</b> (plataforma de e-commerce) — checkpoint 01–24 informado (caixa).</li>
+    <li><b>Metas/drivers</b> — árvore de novembro homologada (31/10, Codex P0=0).</li>
+    <li><b>Contexto</b> — CONTEXTO_CLIENTE e estratégia Q4 (venda assistida, Bagy ~82%, mix Biamar).</li>
+   </ul>
+  </div>
+  <div class="card"><h3>Método e blindagens</h3>
+   <ul class="clean">
+    <li>Tray = caixa · GA4 = comportamento · Meta/Google = investimento. <b>Nunca somar receitas de fontes diferentes.</b></li>
+    <li>captado ≠ aprovado · compra GA4 ≠ pedido aprovado.</li>
+    <li>item_revenue (item) ≠ purchase_revenue (evento) — nunca somar.</li>
+    <li>ROAS op = aprovado Tray ÷ mídia; proxy GA4 rotulado quando Tray falta.</li>
+    <li>Meta do mês imutável; coincidência temporal ≠ causa.</li>
+    <li>Fato · inferência · projeção · lacuna separados.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="note gap"><b>Lacunas abertas:</b> (1) <b>fechamento comercial Tray 01–30/11</b> (caixa e aprovação do mês) — bloqueia o % final da meta; (2) <b>gasto Google 21–30/11</b> — ROAS op é estimativa; (3) <b>semântica de canal</b> contaminada por tagueamento out→nov; (4) semântica "returning" GA4 ≠ base de clientes.</div>
+ <div class="note">Evidência reprodutível e base integral de produtos (1.231 SKUs) mantidas internamente pela CLK, com os recortes brutos de canal, UF e produtos — fora do escopo desta publicação de revisão.</div>
+</section>
+
+</div></main>
+<footer>CLK · Relatório de performance Use Tricô — fechamento novembro/2026 · uso restrito à revisão estratégica · gerado 01/12/2026</footer>
+
+<script id="DATA" type="application/json">{"daily": [{"d": 1, "s": 2928, "p": 9, "r": 6017, "m": 2682}, {"d": 2, "s": 2657, "p": 9, "r": 6210, "m": 2976}, {"d": 3, "s": 2077, "p": 22, "r": 14766, "m": 5827}, {"d": 4, "s": 2212, "p": 38, "r": 33929, "m": 3286}, {"d": 5, "s": 2398, "p": 28, "r": 30679, "m": 3348}, {"d": 6, "s": 4290, "p": 32, "r": 26106, "m": 4759}, {"d": 7, "s": 3161, "p": 36, "r": 24661, "m": 4425}, {"d": 8, "s": 3721, "p": 21, "r": 14773, "m": 4216}, {"d": 9, "s": 4172, "p": 22, "r": 12680, "m": 4605}, {"d": 10, "s": 6146, "p": 71, "r": 56706, "m": 10736}, {"d": 11, "s": 3625, "p": 87, "r": 84928, "m": 10041}, {"d": 12, "s": 3558, "p": 91, "r": 77239, "m": 5043}, {"d": 13, "s": 2470, "p": 31, "r": 14538, "m": 3683}, {"d": 14, "s": 2922, "p": 24, "r": 25505, "m": 3240}, {"d": 15, "s": 4438, "p": 15, "r": 16567, "m": 3840}, {"d": 16, "s": 4682, "p": 58, "r": 31209, "m": 5729}, {"d": 17, "s": 3945, "p": 39, "r": 17665, "m": 5833}, {"d": 18, "s": 7125, "p": 46, "r": 42658, "m": 6264}, {"d": 19, "s": 7480, "p": 46, "r": 28913, "m": 9145}, {"d": 20, "s": 6625, "p": 19, "r": 14220, "m": 6314}, {"d": 21, "s": 3681, "p": 32, "r": 19002, "m": 3321}, {"d": 22, "s": 4328, "p": 13, "r": 7846, "m": 4266}, {"d": 23, "s": 3807, "p": 25, "r": 30450, "m": 5845}, {"d": 24, "s": 3587, "p": 54, "r": 41210, "m": 4552}, {"d": 25, "s": 2696, "p": 33, "r": 37925, "m": 5067}, {"d": 26, "s": 2577, "p": 78, "r": 73174, "m": 11007}, {"d": 27, "s": 2178, "p": 48, "r": 28806, "m": 4059}, {"d": 28, "s": 1715, "p": 18, "r": 12080, "m": 2733}, {"d": 29, "s": 3040, "p": 10, "r": 6529, "m": 3884}, {"d": 30, "s": 3229, "p": 47, "r": 53281, "m": 7452}], "top": [{"n": "Camisa Zelia Linho Italiano Nózinho Com Bordado em Flores 93927", "u": 56, "r": 33354, "v": 2756, "a": 57}, {"n": "Vestido Antonia Linho Italiano Midi com Manga Longa 25826 [Linho]", "u": 34, "r": 26677, "v": 5735, "a": 111}, {"n": "Conjunto Tânia Blusa Manga Curta e Calça Reta em Viscose 5780", "u": 34, "r": 23727, "v": 3279, "a": 69}, {"n": "Blusa / T-shirt Biamar Manga Curta com Detalhe em Tricô Vazado 12047", "u": 98, "r": 22501, "v": 5686, "a": 129}, {"n": "Regata Nati em Algodão Canelada Decote Quadrado 44726", "u": 97, "r": 19052, "v": 3462, "a": 238}, {"n": "Casaco Nati 100% Algodão Ponto Pérola  43226 - Use Tricô", "u": 48, "r": 19004, "v": 2935, "a": 132}, {"n": "Camisa Mavi em Linho Italiano com Bordado em Coração 93827", "u": 28, "r": 16617, "v": 2244, "a": 44}, {"n": "Calça Jeans Janaina Barrel em 100% Algodão, Afina a Cintura e Solta no Quadril 80726", "u": 37, "r": 16326, "v": 1231, "a": 64}, {"n": "Camisa Mullet Poá Bianca Linho Italiano Capri 11225", "u": 24, "r": 14398, "v": 1821, "a": 59}, {"n": "Blusa Camila em Tranças Caneladas 100% Algodão com Manga Curta 45027", "u": 48, "r": 14395, "v": 1028, "a": 32}, {"n": "Calça Biamar Barrel Liz em Liocel 12252", "u": 21, "r": 13086, "v": 2816, "a": 58}, {"n": "Calça Biamar Cargo em 100% Linho com Barra Regulável 12274 RE", "u": 14, "r": 12719, "v": 1905, "a": 55}, {"n": "Calça Jane em Algodão com Barra Italiana e Cordão 51826", "u": 29, "r": 11967, "v": 2555, "a": 77}, {"n": "Calça Biamar Reta em 100% Linho 12275", "u": 14, "r": 11807, "v": 3508, "a": 51}, {"n": "Calça Jeans Reta Paula, Afina a Cintura Modela o Quadril e Levanta o Bumbum 80525", "u": 29, "r": 11607, "v": 1898, "a": 68}, {"n": "Camisa Floral Eliane Linho Italiano 24826 [Linho]", "u": 19, "r": 11398, "v": 1961, "a": 69}, {"n": "Camisa Biamar em Linho 100% com Bolso Frontal 12276 -  UseTricô", "u": 13, "r": 9797, "v": 1662, "a": 31}, {"n": "Calça Biamar Reta Viviane Com Bolsos e Cordão Ajustável 12051", "u": 23, "r": 9081, "v": 8050, "a": 90}, {"n": "Capa Ampla Com Três Fechamentos em Couro Pelerine 10177", "u": 11, "r": 8414, "v": 2532, "a": 47}, {"n": "Blusa / T-shirt  Biamar Essencial Manga Curta Com Decote Redondo 12303", "u": 34, "r": 8005, "v": 1993, "a": 59}], "canalN": [["Meta Ads (pago)", 287583, 32.3], ["Direto / não identificado", 199595, 22.4], ["Link na bio / pagamento", 79998, 9.0], ["Meta social/placement (ambíguo)", 79859, 9.0], ["Social orgânico IG/FB", 78002, 8.8], ["Google Ads (pago)", 51852, 5.8], ["Google orgânico", 36920, 4.1], ["App Harefy", 35638, 4.0], ["WhatsApp/ManyChat", 21345, 2.4], ["E-mail/CRM", 12737, 1.4], ["Outros", 6740, 0.8]], "canalO": [["Direto / não identificado", 202588, 33.2], ["Meta social/placement (ambíguo)", 140207, 23.0], ["Link na bio / pagamento", 87751, 14.4], ["Meta Ads (pago)", 52458, 8.6], ["Social orgânico IG/FB", 44877, 7.3], ["Google Ads (pago)", 33950, 5.6], ["WhatsApp/ManyChat", 14054, 2.3], ["Google orgânico", 11295, 1.8], ["E-mail/CRM", 10447, 1.7], ["Outros", 12406, 2.0]], "uf": [["RS", 47927, 515, 399028, 44.8, 298109, 48.8], ["SP", 15444, 141, 125778, 14.1, 75062, 12.3], ["PR", 16209, 162, 120217, 13.5, 90815, 14.9], ["SC", 18314, 168, 117085, 13.2, 91471, 15.0], ["MG", 3258, 36, 35738, 4.0, 15082, 2.5], ["RJ", 1868, 24, 34357, 3.9, 18523, 3.0], ["GO", 3004, 11, 14276, 1.6, 3703, 0.6], ["Demais UF + exterior", 5713, 25, 43791, 4.9, 18517, 3.0]], "dev": [["Mobile", 108239, 967, 797480, 89.6, 0.89, 95590, 510509, 83.6, 0.72], ["Desktop", 5481, 133, 91330, 10.3, 2.43, 9881, 98580, 16.1, 1.37], ["Tablet", 535, 2, 1460, 0.2, 0.37, 522, 1671, 0.3, 0.19]], "nr": [["Recorrentes (returning)", 44682, 965, 787447, 88.5, 2.16, 40382, 541993, 88.7, 1.82], ["Novos (new)", 54492, 137, 102823, 11.5, 0.25, 52205, 68768, 11.3, 0.17]]}</script>
+<script>
+const D=JSON.parse(document.getElementById('DATA').textContent);
+const BR=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PINE=css('--pine'),GOLD=css('--gold'),BAD=css('--bad'),LINE=css('--line'),MUT=css('--muted'),PSOFT=css('--pine-soft');
+function el(t,a={},h=''){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e;}
+
+/* 2 drivers */
+(function(){const rows=[['Sessões',63],['Views',92],['ATC',89],['Checkouts',75],['Compras GA4',69],['Receita (proxy)',94],['Conversão',110],['Ticket',109]];
+ const W=560,rh=30,H=rows.length*rh+10,sc=x=>Math.min(x,120)/120*(W-180);
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+ s.appendChild(el('line',{x1:180+sc(100),y1:6,x2:180+sc(100),y2:H-14,stroke:LINE,'stroke-dasharray':'3 3'}));
+ s.appendChild(el('text',{x:180+sc(100),y:H-2,'text-anchor':'middle',class:'axl'},'meta 100%'));
+ rows.forEach((r,i)=>{const y=i*rh+10;const col=r[1]>=100?css('--good'):r[1]>=85?css('--warn'):BAD;
+  s.appendChild(el('text',{x:0,y:y+15,class:'axl','font-size':'11.5'},r[0]));
+  s.appendChild(el('rect',{x:180,y:y+5,width:Math.max(sc(r[1]),1),height:14,rx:3,fill:col}));
+  s.appendChild(el('text',{x:180+sc(r[1])+6,y:y+16,class:'axl','font-size':'11'},r[1]+'%'));});
+ document.getElementById('chartDrivers').appendChild(s);
+ const tb=document.getElementById('tbDrivers');
+ [['Sessões','177.344','111.470','63%','b'],['Views','356.107','327.362','92%','w'],['ATC','9.476','8.432','89%','w'],['Checkouts','4.577','3.421','75%','b'],['Compras GA4','1.596','1.102','69%','b'],['Conversão','0,90%','0,99%','110%','g'],['Ticket','R$ 744','R$ 808','109%','g']].forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num"><span class="pill ${r[4]}">${r[3]}</span></td></tr>`);});
+})();
+
+/* 4 daily */
+(function(){const d=D.daily,W=920,H=300,pl=44,pr=14,pt=12,pb=26;const iw=W-pl-pr,ih=H-pt-pb;
+ const maxR=Math.max(...d.map(x=>x.r)),maxM=Math.max(...d.map(x=>x.m));
+ const bw=iw/d.length;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+ [0,.25,.5,.75,1].forEach(g=>{const y=pt+ih-g*ih;s.appendChild(el('line',{x1:pl,y1:y,x2:W-pr,y2:y,stroke:LINE,'stroke-width':g===0?1:.6,opacity:g===0?1:.6}));
+  s.appendChild(el('text',{x:pl-6,y:y+3,'text-anchor':'end',class:'axl'},'R$ '+Math.round(maxR*g/1000)+'k'));});
+ d.forEach((x,i)=>{const bx=pl+i*bw,h=x.r/maxR*ih,bf=(x.d===27||x.d===30);
+  s.appendChild(el('rect',{x:bx+bw*.16,y:pt+ih-h,width:bw*.68,height:Math.max(h,.5),rx:2,fill:bf?BAD:PINE,opacity:bf?.95:.9}));
+  if(x.d%2===1||x.d===30)s.appendChild(el('text',{x:bx+bw/2,y:H-8,'text-anchor':'middle',class:'axl'},x.d));});
+ const pts=d.map((x,i)=>[pl+i*bw+bw/2,pt+ih-x.m/maxR*ih]);
+ s.appendChild(el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:GOLD,'stroke-width':2,'stroke-linejoin':'round'}));
+ pts.forEach(p=>s.appendChild(el('circle',{cx:p[0],cy:p[1],r:2.1,fill:GOLD})));
+ document.getElementById('chartDaily').appendChild(s);})();
+
+/* 5 canal nov donut-ish bars + table */
+(function(){const g=D.canalN,W=520,rh=26,H=g.length*rh+6,maxp=g[0][2];
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+ g.forEach((r,i)=>{const y=i*rh+4,bw=r[2]/maxp*(W-250);
+  s.appendChild(el('text',{x:0,y:y+15,class:'axl','font-size':'11'},r[0].length>30?r[0].slice(0,29)+'…':r[0]));
+  s.appendChild(el('rect',{x:238,y:y+4,width:Math.max(bw,1),height:14,rx:3,fill:i===0?PINE:i<5?css('--pine-2'):MUT,opacity:i<5?.9:.55}));
+  s.appendChild(el('text',{x:238+bw+6,y:y+15,class:'axl','font-size':'10.5'},r[2]+'%'));});
+ document.getElementById('chartCanal').appendChild(s);
+ const tb=document.getElementById('tbCanal');const oMap={};D.canalO.forEach(r=>oMap[r[0]]=r[2]);
+ g.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="num">${BR(r[1])}</td><td class="num">${r[2].toFixed(1)}%</td><td class="num">${(oMap[r[0]]??0).toFixed? (oMap[r[0]]||0).toFixed(1):oMap[r[0]]||'—'}%</td></tr>`);});
+})();
+
+/* 6 UF chart + table */
+(function(){const u=D.uf,W=520,rh=30,H=u.length*rh+6,max=u[0][4];
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+ u.forEach((r,i)=>{const y=i*rh+4,bw=r[4]/max*(W-150);
+  s.appendChild(el('text',{x:0,y:y+17,class:'axl','font-size':'12'},r[0]));
+  s.appendChild(el('rect',{x:60,y:y+5,width:Math.max(bw,1),height:16,rx:3,fill:i===0?PINE:css('--pine-2'),opacity:i===0?.95:.75}));
+  s.appendChild(el('text',{x:60+bw+6,y:y+17,class:'axl','font-size':'11'},r[4].toFixed(1)+'%'));});
+ document.getElementById('chartUF').appendChild(s);
+ const tb=document.getElementById('tbUF');
+ u.forEach(r=>{const conv=r[1]?(r[2]/r[1]*100).toFixed(2)+'%':'—';
+  tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('pt-BR')}</td><td class="num">${BR(r[3])}</td><td class="num">${r[4].toFixed(1)}%</td><td class="num">${conv}</td><td class="num">${r[6].toFixed(1)}%</td></tr>`);});
+})();
+
+/* 7 device */
+(function(){const tb=document.getElementById('tbDev');
+ D.dev.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('pt-BR')}</td><td class="num">${r[2]}</td><td class="num">${BR(r[3])}</td><td class="num">${r[4].toFixed(1)}%</td><td class="num">${r[5].toFixed(2)}%</td><td class="num">${r[9].toFixed(2)}%</td></tr>`);});
+})();
+
+/* 8 funil grouped bars */
+(function(){const steps=[['Views/sessão',294,204,'x100'],['ATC/sessão',7.56,5.38],['Checkout/ATC',40.6,47.7],['Compra/checkout',32.2,30.1],['Conversão site',0.99,0.77]];
+ const W=520,gh=52,H=steps.length*gh+10,maxv=50;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});
+ steps.forEach((r,i)=>{const y=i*gh+8;const scale=r[3]==='x100'?v=>v/300*(W-170):v=>v/maxv*(W-170);
+  s.appendChild(el('text',{x:0,y:y+16,class:'axl','font-size':'11.5'},r[0]));
+  s.appendChild(el('rect',{x:150,y:y+2,width:Math.max(scale(r[1]),1),height:15,rx:3,fill:PINE,opacity:.92}));
+  s.appendChild(el('text',{x:150+scale(r[1])+5,y:y+14,class:'axl','font-size':'10.5'},r[3]==='x100'?(r[1]/100).toFixed(2):r[1]+'%'));
+  s.appendChild(el('rect',{x:150,y:y+21,width:Math.max(scale(r[2]),1),height:15,rx:3,fill:MUT,opacity:.5}));
+  s.appendChild(el('text',{x:150+scale(r[2])+5,y:y+33,class:'axl','font-size':'10.5'},r[3]==='x100'?(r[2]/100).toFixed(2):r[2]+'%'));});
+ document.getElementById('chartFunil').appendChild(s);
+ document.getElementById('chartFunil').insertAdjacentHTML('afterend','<div class="legend"><span><i class="sw" style="background:var(--pine)"></i>Novembro</span><span><i class="sw" style="background:var(--muted);opacity:.5"></i>Outubro</span></div>');
+})();
+
+/* 9 top products */
+(function(){const tb=document.getElementById('tbTop'),max=D.top[0].r;
+ D.top.forEach((r,i)=>{const w=r.r/max*100;const bia=/biamar/i.test(r.n);
+  tb.insertAdjacentHTML('beforeend',`<tr><td class="num">${i+1}</td><td>${r.n}${bia?' <span class="pill" style="background:var(--gold-soft);color:var(--gold)">Biamar</span>':''}</td><td class="num">${r.u}</td><td class="num">${BR(r.r)}</td><td class="bar-td"><span class="mini" style="width:${w}%"></span></td></tr>`);});
+})();
+
+/* 11 new/returning */
+(function(){const tb=document.getElementById('tbNR');
+ D.nr.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('pt-BR')}</td><td class="num">${r[2]}</td><td class="num">${BR(r[3])}</td><td class="num">${r[4].toFixed(1)}%</td><td class="num">${r[5].toFixed(2)}%</td><td class="num">${r[8].toFixed(2)}%</td></tr>`);});
+})();
+
+/* 14 plan */
+(function(){const P=[
+ {rk:1,ti:'Destravar tráfego qualificado sem estourar o teto de mídia',pr:'Sessões em 63% da meta são o gargalo; mídia já no teto de R$ 158 mil com ROAS op ~5,3.',ac:'Rebalancear verba Meta para públicos de maior retorno e reforçar fontes orgânicas/base (live, CRM, link na bio) que já convertem; propor teste de criativos de topo.',kpi:'Sessões qualificadas e ROAS op ≥ 6',rp:'Gestão de tráfego + CLK (diagnóstico)',dp:'Aprovação de verba e de ajuste de campanha (gate humano)'},
+ {rk:2,ti:'Corrigir o tagueamento de Meta/UTM no GA4',pr:'Comparativo de canal out→nov contaminado; bucket "Meta social/placement" ambíguo mistura pago e orgânico.',ac:'Padronizar UTMs de campanhas Meta e revisar parâmetros para separar pago de orgânico no GA4.',kpi:'% de receita em buckets ambíguos ↓',rp:'CLK + gestão de tráfego',dp:'Acesso às campanhas e ao GTM/UTM'},
+ {rk:3,ti:'Fechar o número de caixa do mês (Tray 01–30/11)',pr:'Fechamento comercial do mês é lacuna; % final da meta de R$ 950 mil não cravado.',ac:'Obter o fechamento Tray de 01–30/11 (captado, aprovado, pedidos) e consolidar ROAS op real.',kpi:'% da meta e ROAS op com base de caixa',rp:'CLK + Use Tricô (acesso Tray)',dp:'Acesso à fonte Tray do mês'},
+ {rk:4,ti:'Melhorar o fechamento no mobile',pr:'Mobile = 90% da receita mas converte 0,89% vs 2,43% do desktop.',ac:'Propor revisão de UX de checkout mobile (passos, frete, meios de pagamento) e teste A/B de página de produto.',kpi:'Conversão mobile ↑',rp:'CLK CRO + Use Tricô',dp:'Aprovação de mudança de site (gate humano)'},
+ {rk:5,ti:'Aproveitar a base recorrente em dezembro (Natal)',pr:'Recorrentes = 88% da receita e convertem 2,16%; dezembro tem Natal + última janela do ano.',ac:'Propor calendário de lives + oferta segmentada para a base (CRM/WhatsApp) ancorada em linho premium e Biamar.',kpi:'Receita de recorrentes e ticket',rp:'CLK + Use Tricô comercial',dp:'Aprovação de comunicação e oferta (gate humano)'},
+ {rk:6,ti:'Monitorar a quebra de medição Meta e o lag do Google',pr:'16–17/11 com 0 compra atribuída na Meta; Google sem dados 21–30/11.',ac:'Acompanhar atribuição diária Meta e preencher o gasto Google do fim do mês; alertar se a trava reincidir.',kpi:'Dias com atribuição 0 = 0',rp:'CLK dados',dp:'Estabilidade de pixel/conectores'}];
+ const box=document.getElementById('planList');
+ P.forEach(p=>{box.insertAdjacentHTML('beforeend',`<div class="pri"><div class="ph"><span class="rk">#${p.rk}</span><span class="ti">${p.ti}</span></div><div class="meta"><div>Problema: <b>${p.pr}</b></div><div>Ação (recomendação): <b>${p.ac}</b></div><div>KPI: <b>${p.kpi}</b></div><div>Responsável sugerido: <b>${p.rp}</b></div><div>Dependência: <b>${p.dp}</b></div></div></div>`);});
+})();
+</script>
+</body>
+</html>
